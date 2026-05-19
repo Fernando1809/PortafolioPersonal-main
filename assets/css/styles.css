@@ -852,37 +852,74 @@ body {
 }
 
 .certificate-card {
-  position: relative;
-  overflow: hidden;
-  cursor: pointer;
-  max-width: 300px; /* Tamaño máximo del cuadro ajustado */
-  margin: 0 auto; /* Centra el contenedor */
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    max-width: 320px;
+    margin: 0 auto;
+    border-radius: 12px;
+    background: #111;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.certificate-card:hover {
+    transform: translateY(-5px);
+}
+
+.certificate-card img {
+    width: 100%;
+    height: 250px; /* MISMA ALTURA PARA TODAS */
+    object-fit: cover;
+    transition: transform 0.3s ease-in-out;
+    border-radius: 12px;
 }
 
 .certificate-card:hover img {
-  transform: scale(1.1); /* Aumenta el zoom al pasar el cursor */
-  transition: transform 0.3s ease-in-out; /* Animación suave */
-}
-
-.certificate-card img.larger-img {
-  max-height: 600px; /* Incremento en la altura máxima de las imágenes */
-  object-fit: cover; /* Ajuste adecuado sin distorsión */
-  width: 100%; /* Ancho ajustado al cuadro */
-  border-radius: 10px; /* Bordes ligeramente redondeados */
+    transform: scale(1.05);
 }
 
 .overlay {
-  position: absolute;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5); /* Fondo semitransparente */
-  color: #fff;
-  width: 100%;
-  text-align: center;
-  padding: 15px 0; /* Espaciado más cómodo */
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.9),
+        rgba(0,0,0,0.4),
+        transparent
+    );
+    color: white;
+    text-align: center;
+    opacity: 0;
+    transition: 0.3s ease;
 }
 
 .certificate-card:hover .overlay {
-  opacity: 1;
+    opacity: 1;
+}
+
+.overlay .text {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* Espaciado entre slides */
+.carousel-item {
+    padding: 20px 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .certificate-card {
+        max-width: 100%;
+    }
+
+    .certificate-card img {
+        height: 220px;
+    }
 }
 
 .text {
