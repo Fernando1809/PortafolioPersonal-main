@@ -593,6 +593,9 @@ body {
 .clients .android i:hover{
   color: greenyellow;
 }
+.clients .ts i:hover {
+  color: #3178C6; /* Color oficial de TypeScript */
+}
 
 .clients .nodejs i:hover {
   color: #339933; /* Color verde característico de Node.JS */
